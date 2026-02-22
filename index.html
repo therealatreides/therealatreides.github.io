@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>grumpycoder.wtf | Built with spite</title>
+    <title>grumpycoder.wtf | It's only impossible until I do it</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap');
-        body { font-family: 'Fira+Code', monospace; }
+        body { font-family: 'Fira+Code', monospace; scroll-behavior: smooth; }
         .cursor { display: inline-block; width: 10px; height: 20px; background: #10b981; animation: blink 1s infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .hidden-content { display: none; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-300 min-h-screen flex items-center justify-center p-6">
 
-    <div class="max-w-2xl w-full bg-slate-900 rounded-lg shadow-2xl border border-slate-800 overflow-hidden">
+    <div class="max-w-3xl w-full bg-slate-900 rounded-lg shadow-2xl border border-slate-800 overflow-hidden">
         <div class="bg-slate-800 px-4 py-2 flex items-center gap-2">
             <div class="w-3 h-3 rounded-full bg-red-500"></div>
             <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -23,34 +24,44 @@
         </div>
 
         <div class="p-8 space-y-6">
-            <div>
+            <section id="main-terminal">
                 <p class="text-emerald-500 font-bold"># Who is this?</p>
-                <p class="mt-2 text-xl text-slate-100">I'm a developer. I'm not mad at the code, I'm just disappointed in whoever wrote it.</p>
-                <p class="text-slate-500 italic text-sm">(It was probably me six months ago.)</p>
+                <p class="mt-2 text-xl text-slate-100 italic">"It's only impossible until I do it."</p>
+                <p class="mt-4 text-slate-300">Salty, old-school developer. I build things that are boring and reliable. I don't follow trends, I don't trust bots, and I definitely don't like your indentation.</p>
+            </section>
+
+            <div class="pt-4 border-t border-slate-800 flex flex-wrap gap-6">
+                <a href="https://github.com/therealatreides" target="_blank" class="text-emerald-400 hover:text-emerald-300 transition-colors underline underline-offset-4">~/github</a>
+                <a href="mailto:sroyalty@gmail.com" class="text-emerald-400 hover:text-emerald-300 transition-colors underline underline-offset-4">~/email</a>
+                <button onclick="showManifesto()" class="text-orange-400 hover:text-orange-300 transition-colors underline underline-offset-4">./read_manifesto.sh</button>
             </div>
 
-            <div class="space-y-2">
-                <p class="text-emerald-500 font-bold"># Current Status</p>
-                <ul class="list-none space-y-1">
-                    <li>[✘] Refactoring spaghetti code</li>
-                    <li>[✘] Ignoring "minor" security warnings</li>
-                    <li>[✔] Drinking dangerous amounts of caffeine</li>
-                </ul>
-            </div>
-
-            <div class="pt-4 border-t border-slate-800">
-                <p class="text-emerald-500 font-bold"># Connect (if you must)</p>
-                <div class="flex gap-6 mt-4">
-                    <a href="https://github.com/YOUR_GITHUB_USERNAME" class="text-slate-100 hover:text-emerald-400 transition-colors underline decoration-emerald-500/30 underline-offset-4">GitHub</a>
-                    <a href="mailto:hello@grumpycoder.wtf" class="text-slate-100 hover:text-emerald-400 transition-colors underline decoration-emerald-500/30 underline-offset-4">Email</a>
+            <div id="manifesto" class="hidden-content space-y-4 pt-6 border-t border-slate-800 animate-pulse-once">
+                <p class="text-orange-500 font-bold">>>> RUNNING: THE GRUMPY MANIFESTO v1.0.0</p>
+                
+                <div class="space-y-4 text-sm leading-relaxed">
+                    <p><b class="text-slate-100">I. ON CODE:</b> Indentation is not a suggestion. Stop using CamelCase; underscores are for adults. And keep your "AI" hallucinations away from my logic. I want human-triggered automation, not a bot guessing my intent.</p>
+                    
+                    <p><b class="text-slate-100">II. ON PROCESS:</b> If you don't know how the code impacts the user, don't review it. If you're a tester who doesn't understand the logic, you're just clicking buttons. Go away.</p>
+                    
+                    <p><b class="text-slate-100">III. ON DESIGN:</b> Bring back the clunk. I prefer a plain, reliable HTML form over a 4MB Javascript layout that fails on a 4G connection. Boring is stable. Boring is better.</p>
                 </div>
+                
+                <p class="text-orange-500 font-bold">>>> EXIT CODE: 0 (Stay Salty)</p>
             </div>
 
             <div class="mt-8 pt-4">
-                <p class="text-slate-400">grumpycoder:~$ <span class="text-slate-100">git commit -m "initial salt"</span><span class="cursor ml-1"></span></p>
+                <p class="text-slate-400">grumpycoder:~$ <span class="text-slate-100 cursor ml-1"></span></p>
             </div>
         </div>
     </div>
 
+    <script>
+        function showManifesto() {
+            const m = document.getElementById('manifesto');
+            m.style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    </script>
 </body>
 </html>
