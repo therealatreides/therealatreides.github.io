@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrumpyCoder.wtf</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0d0d0d;
+            color: #c8c8c8;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 0.25rem;
+            letter-spacing: -1px;
+        }
+
+        .tld {
+            color: #888;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+        }
+
+        .status {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 1rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.1em;
+            background: #ff6b35;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .comment {
+            color: #555;
+            font-size: 0.85rem;
+            margin-top: 2.5rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">GrumpyCoder<span class="tld">.wtf</span></div>
+        <div class="tagline">// it compiles. ship it.</div>
+        <div class="status">Under Construction<span class="cursor"></span></div>
+        <div class="comment">
+            /* TODO: build actual site */<br>
+            /* ETA: when it's done */
+        </div>
+    </div>
+</body>
+</html>
